@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari ❤️ Sam</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;overflow-x:hidden}
+
+/* BG */
+.bg{
+position:fixed;inset:0;
+background:url('bg1.jpg') center/cover;
+filter:blur(15px) brightness(.6);
+z-index:-2;
+}
+
+/* LOGIN */
+#loginPage{
+position:fixed;inset:0;
+display:flex;justify-content:center;align-items:center;
+background:url('loginbg.jpg') center/cover;
+z-index:9999;
+}
+.login-box{
+background:rgba(0,0,0,.6);
+padding:30px;border-radius:20px;
+width:90%;max-width:350px;text-align:center;
+}
+.login-box input,button{
+width:100%;padding:12px;margin:10px 0;
+border:none;border-radius:25px;
+}
+button{background:#ff2f75;color:#fff}
+
+/* MAIN */
+#main{display:none}
+
+/* HEADER */
+header{
+height:100vh;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+text-align:center;
+}
+header h1{
+font-size:28px;
+text-shadow:0 0 20px #ff4da6;
+}
+
+/* TYPE TEXT */
+.type{
+margin-top:15px;
+font-size:18px;
+}
+
+/* SCROLL */
+.scroll{
+position:absolute;
+bottom:20px;
+animation:blink 1s infinite alternate;
+}
+@keyframes blink{from{opacity:.3}to{opacity:1}}
+
+/* FRAME */
+.frame{
+width:95%;max-width:420px;
+height:420px;
+margin:40px auto;
+border-radius:20px;
+overflow:hidden;
+position:relative;
+background:#000;
+box-shadow:0 0 25px #ff4da6;
+}
+.frame img{
+position:absolute;
+width:100%;height:100%;
+object-fit:contain;
+opacity:0;
+transition:1s;
+}
+.frame img.active{opacity:1}
+
+/* TEXT BOX */
+.box{
+width:90%;max-width:420px;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+background:rgba(255,255,255,.1);
+text-align:center;
+box-shadow:0 0 15px #ff4da6;
+}
+
+/* BUTTON */
+.toggle{
+position:fixed;
+top:10px;
+right:10px;
+background:#ff2f75;
+padding:10px 15px;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* HEART RAIN */
+.heart{
+position:fixed;
+top:-20px;
+color:#ff4da6;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(100vh);opacity:0}
+}
+
+/* FOOTER */
+footer{text-align:center;padding:20px}
+.logo{width:100px}
+
+/* POPUP */
+#popup{
+display:none;
+position:fixed;inset:0;
+background:rgba(0,0,0,.8);
+justify-content:center;align-items:center;
+z-index:9999;
+}
+.popup-box{
+background:#fff;color:#ff2f75;
+padding:20px;border-radius:15px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<audio id="music" loop>
+<source src="song.mp3">
+</audio>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="login-box">
+<h2>Hari ❤️ Sam</h2>
+<input type="password" id="pass" placeholder="Enter Code">
+<button onclick="login()">Enter ❤️</button>
+</div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div class="toggle" onclick="toggleScroll()">Auto Scroll</div>
+
+<header>
+<h1>Happy Anniversary Pondati ❤️</h1>
+<p id="mainType" class="type"></p>
+<div class="scroll">Scroll Down ↓</div>
+</header>
+
+<!-- LIFE LINE -->
+<h2 style="text-align:center;">My Life Line ❤️</h2>
+<div class="frame" id="frame1">
+<img src="pic1.jpg" class="active">
+<img src="pic2.jpg">
+<img src="pic3.jpg">
+<img src="pic4.jpg">
+<img src="pic5.jpg">
+<img src="pic6.jpg">
+</div>
+<div class="box">You are my life ❤️</div>
+
+<!-- MEMORIES -->
+<h2 style="text-align:center;">Memories 💕</h2>
+<div class="frame" id="frame2">
+<img src="pic7.jpg" class="active">
+<img src="pic8.jpg">
+<img src="pic9.jpg">
+<img src="pic10.jpg">
+<img src="pic11.jpg">
+<img src="pic12.jpg">
+<img src="pic13.jpg">
+</div>
+<div class="box">Our memories are forever ✨</div>
+
+<!-- LOVE -->
+<h2 style="text-align:center;">Love ❤️</h2>
+<div class="frame" id="frame3">
+<img src="pic14.jpg" class="active">
+<img src="pic15.jpg">
+<img src="pic16.jpg">
+<img src="pic17.jpg">
+<img src="pic18.jpg">
+<img src="pic19.jpg">
+<img src="pic20.jpg">
+</div>
+<div class="box">Endless love ❤️</div>
+
+<!-- TAMIL -->
+<div class="box"><p id="tamil"></p></div>
+
+<!-- ENGLISH -->
+<div class="box"><p id="english"></p></div>
+
+<footer>
+<img src="company.png" class="logo">
+<p>MemoryNest PIAD Web</p>
+</footer>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+<div class="popup-box">
+Happy Anniversary Pondati ❤️
+</div>
+</div>
+
+<script>
+
+/* LOGIN */
+function login(){
+if(pass.value==="143"){
+loginPage.style.display="none";
+main.style.display="block";
+music.play().catch(()=>{});
+popup.style.display="flex";
+setTimeout(()=>popup.style.display="none",4000);
+startAll();
+}else alert("Wrong Password");
+}
+
+/* TYPE */
+function typeText(id,text){
+let i=0;
+let el=document.getElementById(id);
+function t(){
+if(i<text.length){
+el.innerHTML+=text[i];
+i++;
+setTimeout(t,50);
+}
+}
+t();
+}
+
+/* SLIDER */
+function slider(id){
+let imgs=document.querySelectorAll("#"+id+" img");
+let i=0;
+setInterval(()=>{
+imgs[i].classList.remove("active");
+i=(i+1)%imgs.length;
+imgs[i].classList.add("active");
+},2500);
+}
+
+/* HEART */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},200);
+
+/* AUTO SCROLL */
+let auto=false;
+function toggleScroll(){
+auto=!auto;
+}
+setInterval(()=>{
+if(auto) window.scrollBy(0,0.5);
+},20);
+
+/* START */
+function startAll(){
+typeText("mainType","You are my everything ❤️");
+typeText("tamil","நீ இல்லாமல் என் வாழ்க்கை முழுமையில்லை ❤️");
+typeText("english","You are my forever and always ❤️");
+
+slider("frame1");
+slider("frame2");
+slider("frame3");
+}
+
+</script>
+
+</body>
+</html>

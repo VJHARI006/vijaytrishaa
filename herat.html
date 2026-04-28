@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari ❤️ Sam</title>
+
+<style>
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+html{ scroll-behavior:smooth; }
+body{
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+.bg{
+  position:fixed;
+  inset:0;
+  background:url('bg1.jpg') center/cover no-repeat;
+  filter:blur(18px) brightness(.6);
+  z-index:-2;
+}
+
+/* ================= LOGIN ================= */
+#loginPage{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:url('loginbg.jpg') center/cover no-repeat;
+  z-index:9999;
+}
+#loginPage::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.6);
+}
+.login-box{
+  position:relative;
+  width:90%;
+  max-width:360px;
+  padding:28px;
+  border-radius:20px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  text-align:center;
+}
+.login-box h2{
+  margin-bottom:12px;
+}
+.login-box input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:25px;
+  font-size:15px;
+}
+.login-box button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:#ff2f75;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+.login-box button:hover{
+  transform:scale(1.05);
+}
+
+/* ================= MAIN ================= */
+#main{ display:none; }
+
+/* ================= HEADER ================= */
+header{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+header h1{
+  font-size:28px;
+  text-shadow:0 0 25px #ff4da6;
+}
+
+/* ================= TYPE ================= */
+.type{
+  margin-top:14px;
+  font-size:18px;
+}
+
+/* ================= SCROLL HINT ================= */
+.scroll{
+  position:absolute;
+  bottom:18px;
+  font-size:14px;
+  opacity:.9;
+  animation:blink 1s infinite alternate;
+}
+@keyframes blink{
+  from{opacity:.35;}
+  to{opacity:1;}
+}
+
+/* ================= AUTO SCROLL BUTTON ================= */
+.toggle{
+  position:fixed;
+  top:12px;
+  right:12px;
+  background:#ff2f75;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  z-index:999;
+  font-size:14px;
+}
+
+/* ================= FRAME ================= */
+.frame{
+  width:95%;
+  max-width:420px;
+  height:440px;
+  margin:36px auto;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  background:#000;
+  box-shadow:0 0 30px #ff4da6;
+  perspective:1000px;
+}
+
+/* ================= IMAGE ================= */
+.frame img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:contain; /* portrait safe */
+  opacity:0;
+  transition:1s ease-in-out;
+}
+.frame img.active{
+  opacity:1;
+}
+
+/* ================= CINEMATIC EFFECTS ================= */
+.fade{}
+.slide{ transform:translateX(100%); }
+.slide.active{ transform:translateX(0); opacity:1; }
+
+.zoom{ transform:scale(1.5); }
+.zoom.active{ transform:scale(1); opacity:1; }
+
+.rotate{ transform:rotateY(90deg); }
+.rotate.active{ transform:rotateY(0deg); opacity:1; }
+
+.blur{ filter:blur(20px); }
+.blur.active{ filter:blur(0); opacity:1; }
+
+/* ================= BOX ================= */
+.box{
+  width:90%;
+  max-width:420px;
+  margin:16px auto 28px;
+  padding:18px 16px;
+  border-radius:15px;
+  background:rgba(255,255,255,.1);
+  text-align:center;
+  box-shadow:0 0 18px #ff4da6;
+  animation:glowBox 2s infinite alternate;
+}
+@keyframes glowBox{
+  from{ box-shadow:0 0 12px #ff4da6; }
+  to{ box-shadow:0 0 26px #ff2f75; }
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title{
+  text-align:center;
+  font-size:20px;
+  margin-top:10px;
+  text-shadow:0 0 14px #ff4da6;
+}
+
+/* ================= HEART RAIN (BIG LEFT/RIGHT) ================= */
+.big-heart{
+  position:fixed;
+  top:-50px;
+  font-size:38px;
+  z-index:5;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:26px 16px 30px;
+}
+.logo{
+  width:110px;
+  margin-bottom:8px;
+}
+
+/* ================= POPUP ================= */
+#popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.popup-box{
+  background:#fff;
+  color:#ff2f75;
+  padding:22px 26px;
+  border-radius:16px;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+  header h1{ font-size:24px; }
+  .frame{ height:340px; }
+  .type{ font-size:16px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<audio id="music" loop>
+  <source src="song.mp3">
+</audio>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>Hari ❤️ Sam</h2>
+    <input type="password" id="password" placeholder="Enter Code">
+    <button id="loginBtn">Enter ❤️</button>
+  </div>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div id="main">
+
+<div class="toggle" onclick="toggleScroll()">Auto Scroll</div>
+
+<header>
+  <h1>Happy Anniversary Pondati ❤️</h1>
+  <p id="mainType" class="type"></p>
+  <div class="scroll">Scroll Down ↓</div>
+</header>
+
+<!-- ================= LIFE LINE ================= -->
+<div class="section-title">My Life Line ❤️</div>
+<div class="frame" id="f1">
+  <img src="pic1.jpg" class="active fade">
+  <img src="pic2.jpg" class="slide">
+  <img src="pic3.jpg" class="zoom">
+  <img src="pic4.jpg" class="rotate">
+  <img src="pic5.jpg" class="blur">
+  <img src="pic6.jpg" class="fade">
+</div>
+<div class="box">You are my life ❤️</div>
+
+<!-- ================= MEMORIES ================= -->
+<div class="section-title">Memories 💕</div>
+<div class="frame" id="f2">
+  <img src="pic7.jpg" class="active slide">
+  <img src="pic8.jpg" class="zoom">
+  <img src="pic9.jpg" class="rotate">
+  <img src="pic10.jpg" class="blur">
+  <img src="pic11.jpg" class="fade">
+  <img src="pic12.jpg" class="slide">
+  <img src="pic13.jpg" class="zoom">
+</div>
+<div class="box">Our memories are forever ✨</div>
+
+<!-- ================= LOVE ================= -->
+<div class="section-title">Love ❤️</div>
+<div class="frame" id="f3">
+  <img src="pic14.jpg" class="active zoom">
+  <img src="pic15.jpg" class="rotate">
+  <img src="pic16.jpg" class="blur">
+  <img src="pic17.jpg" class="fade">
+  <img src="pic18.jpg" class="slide">
+  <img src="pic19.jpg" class="zoom">
+  <img src="pic20.jpg" class="rotate">
+</div>
+<div class="box">Endless love ❤️</div>
+
+<!-- ================= KAVITHAI + QUOTES ================= -->
+<div class="box"><p id="kavi1"></p></div>
+<div class="box"><p id="kavi2"></p></div>
+<div class="box"><p id="kavi3"></p></div>
+
+<div class="box"><p id="eng1"></p></div>
+<div class="box"><p id="eng2"></p></div>
+<div class="box"><p id="eng3"></p></div>
+
+<footer>
+  <img src="company.png" class="logo">
+  <p>MemoryNest PIAD Web</p>
+</footer>
+
+</div>
+
+<!-- ================= POPUP ================= -->
+<div id="popup">
+  <div class="popup-box">
+    Happy Anniversary Pondati ❤️
+  </div>
+</div>
+
+<script>
+
+/* ================= ELEMENTS ================= */
+const loginBtn = document.getElementById("loginBtn");
+const passwordInput = document.getElementById("password");
+const loginPage = document.getElementById("loginPage");
+const mainPage = document.getElementById("main");
+const music = document.getElementById("music");
+const popup = document.getElementById("popup");
+
+/* ================= LOGIN ================= */
+function doLogin(){
+  const val = passwordInput.value.trim();
+
+  if(val === "143"){
+    loginPage.style.display = "none";
+    mainPage.style.display = "block";
+
+    music.play().catch(()=>{});
+
+    popup.style.display = "flex";
+    setTimeout(()=> popup.style.display="none", 4000);
+
+    startAll();
+  }else{
+    alert("Wrong Password ❤️");
+  }
+}
+
+loginBtn.addEventListener("click", doLogin);
+
+passwordInput.addEventListener("keydown", function(e){
+  if(e.key === "Enter"){
+    doLogin();
+  }
+});
+
+/* ================= TYPE (SINGLE) ================= */
+function typeText(id, text, speed=40){
+  let i = 0;
+  const el = document.getElementById(id);
+
+  function t(){
+    if(i < text.length){
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(t, speed);
+    }
+  }
+  t();
+}
+
+/* ================= TYPE SEQUENCE ================= */
+function typeSequence(list){
+  let index = 0;
+
+  function typeOne(id, text, callback){
+    let i = 0;
+    const el = document.getElementById(id);
+
+    function t(){
+      if(i < text.length){
+        el.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(t, 40);
+      }else{
+        if(callback) callback();
+      }
+    }
+    t();
+  }
+
+  function next(){
+    if(index < list.length){
+      const item = list[index];
+      index++;
+      typeOne(item.id, item.text, next);
+    }
+  }
+
+  next();
+}
+
+/* ================= SLIDER ================= */
+function slider(id){
+  const imgs = document.querySelectorAll("#"+id+" img");
+  let i = 0;
+
+  setInterval(()=>{
+    imgs[i].classList.remove("active");
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add("active");
+  }, 2600);
+}
+
+/* ================= HEART FALL ================= */
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.className = "big-heart";
+  h.innerHTML = "❤️";
+
+  if(Math.random() > 0.5){
+    h.style.left = "10px";
+  }else{
+    h.style.right = "10px";
+  }
+
+  h.style.animationDuration = (4 + Math.random()*3) + "s";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=> h.remove(), 7000);
+}, 600);
+
+/* ================= AUTO SCROLL ================= */
+let autoScroll = false;
+
+function toggleScroll(){
+  autoScroll = !autoScroll;
+}
+
+setInterval(()=>{
+  if(autoScroll){
+    window.scrollBy(0, 0.5);
+  }
+}, 20);
+
+/* ================= START ================= */
+function startAll(){
+
+  typeText("mainType", "You are my everything ❤️", 40);
+
+  slider("f1");
+  slider("f2");
+  slider("f3");
+
+  typeSequence([
+    { id:"kavi1", text:"நீ சிரிக்கும் போது என் உலகமே அழகாகிறது ❤️" },
+    { id:"kavi2", text:"உன் கண்களில் நான் என் வாழ்நாளை காண்கிறேன் 💕" },
+    { id:"kavi3", text:"நீயே என் வாழ்க்கையின் மிக அழகான பரிசு ❤️" },
+
+    { id:"eng1", text:"You are not just my love, you are my life ❤️" },
+    { id:"eng2", text:"Every moment with you feels like a dream ✨" },
+    { id:"eng3", text:"Forever is not enough with you 💖" }
+  ]);
+}
+
+</script>
+
+</body>
+</html>
